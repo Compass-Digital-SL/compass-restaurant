@@ -129,11 +129,14 @@ function initStory() {
     const card = ch.querySelector('.postcard__img');
     const img = card && card.querySelector('img');
     const at = i;
-    tl.set(ch, { autoAlpha: 1 }, at);
-    tl.fromTo(text, { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, at);
+    // The first chapter is already on screen when the story pins.
+    const firstIn = i === 0;
+    if (firstIn) gsap.set(ch, { autoAlpha: 1 });
+    else tl.set(ch, { autoAlpha: 1 }, at);
+    tl.fromTo(text, { autoAlpha: firstIn ? 1 : 0, y: firstIn ? 0 : 40 }, { autoAlpha: 1, y: 0, duration: 0.25 }, at);
     if (card) {
       tl.fromTo(card,
-        { rotateY: -28, rotateX: 8, z: -220, scale: 0.78, autoAlpha: 0 },
+        { rotateY: firstIn ? -10 : -28, rotateX: firstIn ? 3 : 8, z: firstIn ? -60 : -220, scale: firstIn ? 0.94 : 0.78, autoAlpha: firstIn ? 1 : 0 },
         { rotateY: 0, rotateX: 0, z: 0, scale: 1, autoAlpha: 1, duration: 0.35 }, at + 0.05);
       // Move into the photo: the card comes forward and the picture inside keeps growing.
       tl.to(card, { z: 90, scale: 1.08, duration: 0.45 }, at + 0.45);
@@ -166,8 +169,8 @@ function initKitchen() {
   tickets.forEach((t, i) => {
     gsap.set(t, {
       zIndex: tickets.length - i,
-      y: i * 12,
-      scale: 1 - i * 0.035,
+      y: i * 30,
+      scale: 1 - i * 0.04,
       rotation: (i % 2 ? 1 : -1) * Math.min(i, 3) * 0.8,
       transformPerspective: 1400,
     });
@@ -195,8 +198,8 @@ function initKitchen() {
     for (let j = i + 1; j < tickets.length; j++) {
       const k = j - i - 1;
       tl.to(tickets[j], {
-        y: k * 12,
-        scale: 1 - k * 0.035,
+        y: k * 30,
+        scale: 1 - k * 0.04,
         rotation: k === 0 ? 0 : (j % 2 ? 1 : -1) * Math.min(k, 3) * 0.8,
         duration: 1,
       }, i);
